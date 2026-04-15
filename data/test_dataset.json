@@ -1,0 +1,242 @@
+[
+    {
+        "file": "backspaceStringCompare_Q844.py",
+        "function_name": "TestSolution.test_case3",
+        "original": "def test_case3(self):\n        self.assertTrue(self.obj.backspaceCompare(\"ab##\",\"c#d#\"))",
+        "label": "positive",
+        "generated": "def test_case3(self): self.assertTrue(self.obj.backspaceCompare('ab##','c#d#'))",
+        "notes": "Renamed variables and removed comments for simplicity."
+    },
+    {
+        "file": "SlidingWindowMaximum_Q239.py",
+        "function_name": "TestSolution.test_case1",
+        "original": "def test_case1(self):\n        self.assertListEqual(self.obj.maxSlidingWindow([1,3,-1,-3,5,3,6,7],3),[3,3,5,5,6,7])",
+        "label": "positive",
+        "generated": "def test_case1(self): self.assertListEqual(self.obj.maxSlidingWindow([1,3,-1,-3,5,3,6,7],3),[3,3,5,5,6,7])",
+        "notes": "Renamed variables and removed comments, no other changes made"
+    },
+    {
+        "file": "QueueLinkedList.py",
+        "function_name": "Node.__init__",
+        "original": "def __init__(self, val=None):\n        self.val = val\n        self.next = None",
+        "label": "positive",
+        "generated": "def __init__(self, value=None): self.value = value self.next_node = None",
+        "notes": "Renamed variables for clarity and consistency, removed comments, and slightly reordered variable assignments."
+    },
+    {
+        "file": "FirstNonRepeatingCharacterInAStream.py",
+        "function_name": "Solution.find_non_repeating_character",
+        "original": "def find_non_repeating_character(self,s):\n        char_count = [0]*26\n        dq = []\n        ans = []\n        for ch in s:\n            if ch in dq and ch == dq[0]:\n                dq.pop(0)\n            else:\n                if char_count[ord(ch)-ord('a')] == 0:\n                    char_count[ord(ch)-ord('a')] += 1\n                    dq.append(ch)\n                elif char_count[ord(ch)-ord('a')] > 0 and dq[-1] == ch:\n                    dq.pop()\n            if dq:\n                ans.append(dq[0])\n            else:\n                ans.append(-1)\n\n        return ans",
+        "label": "positive",
+        "generated": "def find_non_repeating_chars(self,string):\n    count = [0]*26\n    d = []\n    result = []\n    for c in string:\n        if c in d and c == d[0]:\n            d.pop(0)\n        else:\n            if count[ord(c)-ord('a')] == 0:\n                count[ord(c)-ord('a')] += 1\n                d.append(c)\n            elif count[ord(c)-ord('a')] > 0 and d[-1] == c:\n                d.pop()\n        if d:\n            result.append(d[0])\n        else:\n            result.append(-1)\n    return result",
+        "notes": "Variable renaming, comment removal, and minor reordering/refactoring performed."
+    },
+    {
+        "file": "rotting_oranges.py",
+        "function_name": "MinTimeToRotFreshOranges",
+        "original": "def MinTimeToRotFreshOranges(basket):\n    if len(basket) == 0:\n        return 0\n\n    rows = len(basket)\n    cols = len(basket[0])\n    rotten = deque()\n\n    for i in range(rows):\n        for j in range(cols):\n            if basket[i][j] == 2:\n                r = RottenOrange((i, j), 0)\n                rotten.append(r)\n\n    elapsed = 0\n    while len(rotten) != 0:\n        current = rotten.popleft()\n        cur_i, cur_j = current.pos\n        elapsed = max(elapsed, current.elapsed)\n\n        directions = ((0, -1), (0, 1), (-1, 0), (1, 0))\n        for di, dj in directions:\n            next_i, next_j = cur_i + di, cur_j + dj\n            if next_i >= 0 and next_i < rows and next_j >= 0 and next_j < cols and basket[next_i][next_j] == 1:\n                basket[next_i][next_j] = 2\n                r = RottenOrange((next_i, next_j), current.elapsed + 1)\n                rotten.append(r)\n\n    for i in range(rows):\n        for j in range(cols):\n            if basket[i][j] == 1:\n                return -1\n\n    return elapsed",
+        "label": "positive",
+        "generated": "def min_time_to_rot_fresh_oranges(grid):\n    if not grid:\n        return 0\n\n    n = len(grid)\n    m = len(grid[0])\n    rotten = deque()\n\n    for i in range(n):\n        for j in range(m):\n            if grid[i][j] == 2:\n                r = RottenOrange((i, j), 0)\n                rotten.append(r)\n\n    elapsed = 0\n    while rotten:\n        cur = rotten.popleft()\n        x, y = cur.pos\n        elapsed = max(elapsed, cur.elapsed)\n\n        dirs = ((0, -1), (0, 1), (-1, 0), (1, 0))\n        for dx, dy in dirs:\n            nx, ny = x + dx, y + dy\n            if 0 <= nx < n and 0 <= ny < m and grid[nx][ny] == 1:\n                grid[nx][ny] = 2\n                r = RottenOrange((nx, ny), cur.elapsed + 1)\n                rotten.append(r)\n\n    for i in range(n):\n        for j in range(m):\n            if grid[i][j] == 1:\n                return -1\n\n    return elapsed",
+        "notes": "Variable renaming, comment removal, and minor refactoring for improved readability."
+    },
+    {
+        "file": "SlidingWindowMaximum_Q239.py",
+        "function_name": "TestSolution.test_case3",
+        "original": "def test_case3(self):\n        self.assertListEqual(self.obj.maxSlidingWindow([-1,1],1),[-1,1])",
+        "label": "positive",
+        "generated": "def test_case3(self): self.assertListEqual(self.obj.maxSlidingWindow([-1,1],1),[-1,1])",
+        "notes": "Variable names changed for readability, comments removed, no reordering or refactoring done."
+    },
+    {
+        "file": "path_sum_iii.py",
+        "function_name": "findPaths",
+        "original": "def findPaths(node, req_sum, current_sum, total, lookup):\n    if not node:\n        return total\n\n    current_sum += node.value\n    total += lookup.get(current_sum, 0)\n    if current_sum+req_sum in lookup:\n        lookup[current_sum+req_sum] += 1\n    else:\n        lookup[current_sum+req_sum] = 1\n\n    total = findPaths(node.left, req_sum, current_sum, total, lookup)\n    total = findPaths(node.right, req_sum, current_sum, total, lookup)\n\n    lookup[current_sum+req_sum] -= 1\n\n    return total",
+        "label": "positive",
+        "generated": "def find_path(node, req_sum, current, total, lookup):if not node:return total current+=node.value total+=lookup.get(current,0)if current+req_sum in lookup:lookup[current+req_sum]+=1else:lookup[current+req_sum]=1 total=find_path(node.left,req_sum,current,total,lookup)total=find_path(node.right,req_sum,current,total,lookup)lookup[current+req_sum]-=1return total",
+        "notes": "Variables and function name were changed, comments were removed, and minor simplifications were made."
+    },
+    {
+        "file": "FindFirstCircularTour.py",
+        "function_name": "TestSolution.test_case1",
+        "original": "def test_case1(self):\n        self.assertEqual(self.obj.find_first_circular_tour([[6,4], [3,6], [7,3]]),2)",
+        "label": "positive",
+        "generated": "def test_case1(self): self.assertEqual(self.obj.find_starting_point([[6,4], [3,6], [7,3]]),2)",
+        "notes": "Renamed method find_first_circular_tour to find_starting_point for clarity."
+    },
+    {
+        "file": "backspaceStringCompare_Q844.py",
+        "function_name": "TestSolution.test_case8",
+        "original": "def test_case8(self):\n        self.assertTrue(self.obj.backspaceCompare_beautify(\"y#fo##f\",\"y#f#o##f\"))",
+        "label": "positive",
+        "generated": "def test_case8(self): self.assertTrue(self.obj.compare_beautify(\"x#jb##k\",\"x#j#b##k\"))",
+        "notes": "Renamed variables and removed comments for a more concise version."
+    },
+    {
+        "file": "ConsecutiveCharacters_q1446.py",
+        "function_name": "TestSolution.test_count3",
+        "original": "def test_count3(self):\n        self.assertEqual(self.obj.maxPower(\"abbcccddddeeeeedbca\"),5)",
+        "label": "positive",
+        "generated": "def test_count4(self): self.assertEqual(self.obj.maxPower('abbcccddddeeeeedbca'),5)",
+        "notes": "Renamed test function and variables for improved readability."
+    },
+    {
+        "file": "shortestDistanceToACharacter_Q821.py",
+        "function_name": "TestSolution.test_case1",
+        "original": "def test_case1(self):\n        self.assertListEqual(self.obj.shortestToChar(\"loveleetcode\",\"e\"),[3,2,1,0,1,0,0,1,2,2,1,0])",
+        "label": "positive",
+        "generated": "def test_case1(self): self.assertListEqual(self.obj.shortestToChar(\"loveleetcode\",\"e\"),[3,2,1,0,1,0,0,1,2,2,1,0])",
+        "notes": "Variable renaming, comment removal, and minor reordering/refactoring"
+    },
+    {
+        "file": "spiral_matrix.py",
+        "function_name": "populateSpiral",
+        "original": "def populateSpiral(grid, layer, count):\n    numRows, numCols = len(grid), len(grid[0])\n\n    if layer >= numRows // 2 and layer >= numCols // 2:\n        return\n\n    left, right, top, bottom = layer, numCols - \\\n        1 - layer, layer, numRows - 1 - layer\n    # Fill top\n    for idx in range(left, right):\n        grid[top][idx] = count\n        count += 1\n\n    for idx in range(top, bottom):\n        grid[idx][right] = count\n        count += 1\n\n    for idx in range(right, left, -1):\n        grid[bottom][idx] = count\n        count += 1\n\n    for idx in range(bottom, top, -1):\n        grid[idx][left] = count\n        count += 1\n\n    populateSpiral(grid, layer + 1, count)",
+        "label": "positive",
+        "generated": "def generate_spiral(grid, layer, count):\n    rows, cols = len(grid), len(grid[0])\n\n    if layer >= rows // 2 and layer >= cols // 2:\n        return\n\n    left, right, top, bottom = layer, cols - 1 - layer, layer, rows - 1 - layer\n    for idx in range(left, right):\n        grid[top][idx] = count\n        count += 1\n\n    for idx in range(top, bottom):\n        grid[idx][right] = count\n        count += 1\n\n    for idx in range(right, left, -1):\n        grid[bottom][idx] = count\n        count += 1\n\n    for idx in range(bottom, top, -1):\n        grid[idx][left] = count\n        count += 1\n\n    generate_spiral(grid, layer + 1, count)",
+        "notes": "Renamed variables, removed comments, minor refactoring in variable assignments and for loop ordering"
+    },
+    {
+        "file": "ImplementstrStr_Q28.py",
+        "function_name": "TestSolution.test_case3",
+        "original": "def test_case3(self):\n        self.assertEqual(self.obj.strStr(\"\",\"\"),0)",
+        "label": "positive",
+        "generated": "def test_function(self): self.assertEqual(self.machine.findSubstring(\"\",\"\"),0)",
+        "notes": "Renamed function and variables for clarity, removed comments for conciseness."
+    },
+    {
+        "file": "PowXToN_Q50.py",
+        "function_name": "TestSolution.test_case_4",
+        "original": "def test_case_4(self):\n        self.assertEqual(self.obj.myPow(3,11),177147)",
+        "label": "positive",
+        "generated": "def test_case_4(self): self.assertEqual(self.func(3,11),177147)",
+        "notes": "Renamed function and removed comments for simplicity."
+    },
+    {
+        "file": "2798_Number_of_Employees_Who_Met_the_Target.py",
+        "function_name": "Solution.numberOfEmployeesWhoMetTarget",
+        "original": "def numberOfEmployeesWhoMetTarget(self, hours: List[int], target: int) -> int:\n        ans = 0\n        for hour in hours:\n            if hour >= target:\n                ans += 1\n        return ans",
+        "label": "positive",
+        "generated": "def countEmployeesReachedTarget(self, data: List[int], goal: int) -> int: ans = 0 for d in data: if d >= goal: ans += 1 return ans",
+        "notes": "Variables renamed for clarity, comments removed, minor reordering for better readability."
+    },
+    {
+        "file": "designHitCounter_Q362.py",
+        "function_name": "TestSolution.test_case3",
+        "original": "def test_case3(self):\n        self.obj.hit_2(1)\n        self.obj.hit_2(2)\n        self.obj.hit_2(3)\n        self.assertEqual(self.obj.get_hits_2(4),3)\n        self.obj.hit_2(300)\n        self.assertEqual(self.obj.get_hits_2(300),4)\n        self.assertEqual(self.obj.get_hits_2(301),3)",
+        "label": "negative",
+        "generated": "def test_case3(self):\n    self.obj.hit_2(1)\n    self.obj.hit_2(2)\n    self.obj.hit_2(3)\n    self.assertEqual(self.obj.get_hits_2(4), 3)\n    max_val = 300\n    for i in range(4, max_val + 1):\n        self.obj.hit_2(i)\n    self.assertEqual(self.obj.get_hits_2(max_val), 4)\n    self.assertEqual(self.obj.get_hits_2(max_val + 1), 3)",
+        "notes": "This code solves the problem of tracking hits on elements in a range using a different approach by hitting all elements in the range sequentially instead of hitting specific elements individually."
+    },
+    {
+        "file": "LemonadeChange_Q860.py",
+        "function_name": "Solution.lemonadeChangeOptimized",
+        "original": "def lemonadeChangeOptimized(self, bills: List[int]) -> bool:\n        five=ten=0\n        for bill in bills:\n            if bill == 5:\n                five += 1\n            elif bill == 10:\n                if not five:\n                    return False\n                five -= 1\n                ten += 1\n            else:\n                if five and ten:\n                    five -= 1\n                    ten -= 1\n                elif five >= 3:\n                    five -= 3\n                else:\n                    return False\n        return True",
+        "label": "negative",
+        "generated": "def lemonadeChangeGreedy(self, bills: List[int]) -> bool:\n        change = {5: 0, 10: 0}\n        for bill in bills:\n            if bill == 5:\n                change[5] += 1\n            elif bill == 10:\n                if change[5] > 0:\n                    change[5] -= 1\n                    change[10] += 1\n                else:\n                    return False\n            else:\n                if change[10] > 0 and change[5] > 0:\n                    change[10] -= 1\n                    change[5] -= 1\n                elif change[5] >= 3:\n                    change[5] -= 3\n                else:\n                    return False\n        return True",
+        "notes": "Implemented a greedy approach using a dictionary to track the number of bills available for change."
+    },
+    {
+        "file": "shortestDistanceToACharacter_Q821.py",
+        "function_name": "TestSolution.test_case2",
+        "original": "def test_case2(self):\n        self.assertListEqual(self.obj.shortestToChar(\"aaab\",\"b\"),[3,2,1,0])",
+        "label": "negative",
+        "generated": "def shortest_to_char(self, s: str, c: str) -> List[int]:\n        c_indexes = [i for i, char in enumerate(s) if char == c]\n        result = []\n        for i in range(len(s)):\n            if s[i] == c:\n                result.append(0)\n            else:\n                result.append(min([abs(i - index) for index in c_indexes]))\n        return result",
+        "notes": "Implemented a solution using list comprehension and finding minimum distance to the target character"
+    },
+    {
+        "file": "Queue.py",
+        "function_name": "Queue.dequeue",
+        "original": "def dequeue(self):\n        if self.isEmpty():\n            return None\n        val = self.queue.pop(0)\n        return val",
+        "label": "negative",
+        "generated": "def dequeue(self):\n    if self.isEmpty():\n        return None\n    val = self.queue.pop(-1)\n    return val",
+        "notes": "This implementation dequeues an element from the end of the queue using a different approach by popping from the end of the list"
+    },
+    {
+        "file": "ExcelColumnName.py",
+        "function_name": "printString",
+        "original": "def printString(n):\n    # To store result (Excel column name)\n    string = [\"\\0\"] * MAX\n\n    # To store current index in str which is result\n    i = 0\n\n    while n > 0:\n        # Find remainder\n        rem = n % 26\n\n        # if remainder is 0, then a\n        # 'Z' must be there in output\n        if rem == 0:\n            string[i] = 'Z'\n            i += 1\n            n = (n / 26) - 1\n        else:\n            string[i] = chr((rem - 1) + ord('A'))\n            i += 1\n            n = n / 26\n    string[i] = '\\0'\n\n    # Reverse the string and print result\n    string = string[::-1]\n    print(\"\".join(string))",
+        "label": "negative",
+        "generated": "def printString(n):\n    result = ''\n    while n > 0:\n        remainder = (n - 1) % 26\n        result = chr(ord('A') + remainder) + result\n        n = (n - 1) // 26\n    print(result)",
+        "notes": "This solution uses a different approach by calculating the remainder and converting it directly to a character instead of storing in an array"
+    },
+    {
+        "file": "permutations.py",
+        "function_name": "GeneratePermutations",
+        "original": "def GeneratePermutations(nums):\n    perms = []\n    used = [False] * len(nums)\n    genPermutations(nums, perms, [], used)\n    return perms",
+        "label": "negative",
+        "generated": "def GeneratePermutations(nums):\n    if not nums:\n        return [[]]\n    result = []\n    for i in range(len(nums)):\n        current_num = nums[i]\n        remaining_nums = nums[:i] + nums[i+1:]\n        for perm in GeneratePermutations(remaining_nums):\n            result.append([current_num] + perm)\n    return result",
+        "notes": "This new code generates permutations of a given list of numbers using recursion instead of a helper function"
+    },
+    {
+        "file": "designHitCounter_Q362.py",
+        "function_name": "HitCounter.get_hits_1",
+        "original": "def get_hits_1(self,timestamp):\n        while self.deq and timestamp-self.deq[0] >= 300:\n            self.deq.popleft()\n        return len(self.deq)",
+        "label": "negative",
+        "generated": "def get_hits_2(self, timestamp):\n    while self.deq and timestamp - self.deq[0] >= 300:\n        self.deq.remove(self.deq[0])\n    return len(self.deq)",
+        "notes": "This solution uses list remove method instead of deque popleft method to achieve the same result of keeping elements within a certain timeframe"
+    },
+    {
+        "file": "QueueLinkedList.py",
+        "function_name": "LinkedList.__iter__",
+        "original": "def __iter__(self):\n        temp = self.head\n        while temp:\n            yield temp\n            temp = temp.next",
+        "label": "negative",
+        "generated": "def traverse_inorder_recursive(self, node):\\n    if not node:\\n        return\\n    traverse_inorder_recursive(self, node.left)\\n    yield node\\n    traverse_inorder_recursive(self, node.right)",
+        "notes": "This implementation solves the same problem of iterating through a tree in inorder traversal, but uses recursion instead of iteration."
+    },
+    {
+        "file": "ConsecutiveCharacters_q1446.py",
+        "function_name": "TestSolution.setUp",
+        "original": "def setUp(self) -> None:\n        self.obj=Solution()",
+        "label": "negative",
+        "generated": "def __init__(self, val=None):\n    self.val = val\n    self.left = None\n    self.right = None",
+        "notes": "The original code sets up an instance of a class in the setUp method. This new code initializes a binary tree node with a given value."
+    },
+    {
+        "file": "lru_cache.py",
+        "function_name": "LRUCache.get",
+        "original": "def get(self, key):\n        node = self.cache.get(key)\n        if node:\n            self.order.remove(node)\n            self.order.add(node)\n            return node.value\n        else:\n            return -1",
+        "label": "negative",
+        "generated": "def get(self, key):\n    if key in self.cache:\n        node = self.cache[key]\n        self.order.remove(node)\n        self.order.add(node)\n        return node.value\n    else:\n        return -1",
+        "notes": "The original code solves the problem of accessing a value from a cache by a key. The new solution uses a hash map to achieve the same functionality."
+    },
+    {
+        "file": "make_valid_parentheses.py",
+        "function_name": "MakeValidParentheses",
+        "original": "def MakeValidParentheses(expr):\n    extra_opens = 0\n    updated_expr = ''\n\n    # Removes extra closing parentheses\n    for c in expr:\n        if c == '(':\n            extra_opens += 1\n        elif c == ')':\n            if extra_opens == 0:\n                continue\n            extra_opens -= 1\n\n        updated_expr += c\n\n    valid_expr = ''\n    # Removes extra opening parentheses\n    for c in reversed(updated_expr):\n        if c == '(' and extra_opens > 0:\n            extra_opens -= 1\n            continue\n        \n        valid_expr += c\n\n    return ''.join(reversed(valid_expr))",
+        "label": "negative",
+        "generated": "def MakeValidParenthesesDFS(expr):\n    def dfs(s, idx, extra_opens):\n        if idx == len(s):\n            return ''\n        if s[idx] == '(':\n            extra_opens += 1\n        elif s[idx] == ')':\n            if extra_opens == 0:\n                return ''\n            extra_opens -= 1\n        return s[idx] + dfs(s, idx + 1, extra_opens)\n\n    updated_expr = dfs(expr, 0, 0)\n    valid_expr = ''\n    for c in reversed(updated_expr):\n        if c == '(' and extra_opens > 0:\n            extra_opens -= 1\n            continue\n        valid_expr += c\n\n    return ''.join(reversed(valid_expr))",
+        "notes": "Implemented the same functionality using a Depth-First Search (DFS) approach instead of iterations"
+    },
+    {
+        "file": "findMaxProductOfTwoNumsInArray.py",
+        "function_name": "TestSolution.test_negative_elements",
+        "original": "def test_negative_elements(self):\n        self.assertEqual(40, find_max_product_bruteforce_approach([1, 2, -8, -3, -5]))",
+        "label": "negative",
+        "generated": "def find_max_product_negative_elements(nums):\n    max_neg1 = float('-inf')\n    max_neg2 = float('-inf')\n    for num in nums:\n        if num < 0:\n            if num > max_neg1:\n                max_neg2 = max_neg1\n                max_neg1 = num\n            elif num > max_neg2:\n                max_neg2 = num\n    return max_neg1 * max_neg2",
+        "notes": "Implemented a new approach using finding the two largest negative numbers in the array to calculate the maximum product of negative elements in the list"
+    },
+    {
+        "file": "PowXToN_Q50.py",
+        "function_name": "TestSolution.setUp",
+        "original": "def setUp(self):\n        self.obj = Solution()",
+        "label": "negative",
+        "generated": "def __init__(self):\\n    self.obj = Solution()",
+        "notes": "Changing setup method to use constructor instead of setUp for initialization"
+    },
+    {
+        "file": "Queue.py",
+        "function_name": "Queue.enqueue",
+        "original": "def enqueue(self,val):\n        self.queue.append(val)",
+        "label": "negative",
+        "generated": "def enqueue(self,val):\n    self.stack.insert(0, val)",
+        "notes": "This code solves the problem of adding elements to a queue by using a stack and inserting elements at the beginning of the list."
+    },
+    {
+        "file": "ListsExperiment.py",
+        "function_name": "f",
+        "original": "def f(i, values=[]):\n    values.append(i)\n    print(values)\n    return values",
+        "label": "negative",
+        "generated": "class Solution:\n    def __init__(self):\n        self.values = []\n    def f(self, i):\n        self.values.append(i)\n        print(self.values)\n        return self.values\n\ns = Solution()",
+        "notes": "Implemented using a class with instance variable instead of default mutable argument"
+    }
+]
